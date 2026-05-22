@@ -13,15 +13,18 @@ if (isset($_POST["submit"])) {
     $result = $cek->get_result();
 
     if ($result->num_rows > 0) {
-        echo "Username sudah digunakan";
+        header("Location: register.php?pesan=duplikat");
+        exit();
     } else {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $conn->prepare("INSERT INTO tb_user(username,password,level) VALUES(?,?,?)");
         $stmt->bind_param("sss", $username, $hash, $level);
         if ($stmt->execute()) {
-            echo "Register berhasil";
+            header("Location: login.php?pesan=berhasil_reg");
+            exit();
         } else {
-            echo "Error: " . $stmt->error;
+            header("Location: register.php?pesan=error");
+            exit();
         }
     }
 }

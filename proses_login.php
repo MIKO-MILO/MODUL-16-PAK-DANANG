@@ -24,10 +24,12 @@ if (isset($_POST["login"])) {
             }
             exit();
         } else {
-            echo "Password salah";
+            header("Location: login.php?pesan=gagal");
+            exit();
         }
     } else {
-        echo "Username tidak di temukan";
+        header("Location: login.php?pesan=gagal");
+        exit();
     }
 }
 ?>

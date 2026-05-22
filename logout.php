@@ -3,7 +3,6 @@ session_start();
 session_unset();
 session_destroy();
 
-echo "Anda telah logout <br>";
-echo "<a href='login.php'>Kembali ke halaman login</a>";
+header("Location: login.php?pesan=logout");
 exit();
 ?>
